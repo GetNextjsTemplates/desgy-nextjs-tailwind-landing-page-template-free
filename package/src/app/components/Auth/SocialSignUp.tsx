@@ -7,7 +7,9 @@ const SocialSignUp = () => {
       <div className="flex gap-4">
         <button
           onClick={() => signIn("google")}
-          className="flex w-full items-center justify-center gap-2.5 rounded-lg p-3.5 hover:bg-white/80 bg-darkmode text-white hover:text-darkmode border border-darkmode"
+          className="flex w-full items-center justify-center gap-2.5 rounded-lg p-3.5 bg-darkmode text-white border border-darkmode
+                     transition duration-300 ease-in-out transform
+                     hover:scale-105 hover:shadow-lg hover:bg-white/80 hover:text-darkmode"
         >
           Sign Up
           <svg
@@ -50,7 +52,9 @@ const SocialSignUp = () => {
 
         <button
           onClick={() => signIn("github")}
-          className="flex w-full items-center justify-center gap-2.5 rounded-lg p-3.5 hover:bg-white/80 bg-darkmode text-white hover:text-darkmode border border-darkmode"
+          className="flex w-full items-center justify-center gap-2.5 rounded-lg p-3.5 bg-darkmode text-white border border-darkmode
+                     transition duration-300 ease-in-out transform
+                     hover:scale-105 hover:shadow-lg hover:bg-white/80 hover:text-darkmode"
         >
           Sign Up
           <svg

@@ -6,6 +6,7 @@ import SocialSignUp from '../SocialSignUp'
 import Logo from '@/app/components/Layout/Header/Logo'
 import { useState } from 'react'
 import Loader from '@/app/components/Common/Loader'
+
 const SignUp = () => {
   const router = useRouter()
   const [loading, setLoading] = useState(false)
@@ -37,6 +38,32 @@ const SignUp = () => {
       })
   }
 
+  // State για modal
+  const [modalOpen, setModalOpen] = useState(false)
+  const [modalContent, setModalContent] = useState('')
+
+  // Συνάρτηση για άνοιγμα modal
+  const openModal = async (type: 'privacy' | 'policy') => {
+  try {
+    let url = '';
+    if (type === 'privacy') url = '/docs/privacy.txt';
+    else if(type === 'policy') url = 'docs/policy.txt';
+
+    const res = await fetch(url);
+    const text = await res.text();
+    setModalContent(text);
+    setModalOpen(true);
+  } catch (err) {
+    console.error('Error loading document:', err);
+    setModalContent('Failed to load content.');
+    setModalOpen(true);
+  }
+}
+
+
+  // Συνάρτηση για κλείσιμο modal
+  const closeModal = () => setModalOpen(false)
+
   return (
     <>
       <div className='mb-10 text-center mx-auto inline-block max-w-[160px]'>
@@ -58,7 +85,7 @@ const SignUp = () => {
             placeholder='Name'
             name='name'
             required
-            className='w-full rounded-md border border-dark_border/60 border-solid bg-transparent px-5 py-3 text-base text-dark outline-hidden transition border-darkmode placeholder:text-darkmode focus:border-darkmode focus-visible:shadow-none text-darkmode dark:focus:border-darkmode'
+            className='w-full rounded-md border border-dark_border/60 border-solid bg-transparent px-5 py-3 text-base text-dark outline-hidden transition duration-300 ease-in-out transform hover:scale-105 focus:scale-105 border-darkmode placeholder:text-darkmode focus:border-darkmode focus-visible:shadow-md dark:focus:border-darkmode'
           />
         </div>
         <div className='mb-[22px]'>
@@ -67,7 +94,7 @@ const SignUp = () => {
             placeholder='Email'
             name='email'
             required
-            className='w-full rounded-md border border-dark_border/60 border-solid bg-transparent px-5 py-3 text-base text-dark outline-hidden transition border-darkmode placeholder:text-darkmode focus:border-darkmode focus-visible:shadow-none text-darkmode dark:focus:border-darkmode'
+            className='w-full rounded-md border border-dark_border/60 border-solid bg-transparent px-5 py-3 text-base text-dark outline-hidden transition duration-300 ease-in-out transform hover:scale-105 focus:scale-105 border-darkmode placeholder:text-darkmode focus:border-darkmode focus-visible:shadow-md dark:focus:border-darkmode'
           />
         </div>
         <div className='mb-[22px]'>
@@ -76,27 +103,30 @@ const SignUp = () => {
             placeholder='Password'
             name='password'
             required
-            className='w-full rounded-md border border-dark_border/60 border-solid bg-transparent px-5 py-3 text-base text-dark outline-hidden transition border-darkmode placeholder:text-darkmode focus:border-darkmode focus-visible:shadow-none text-darkmode dark:focus:border-darkmode'
+            className='w-full rounded-md border border-dark_border/60 border-solid bg-transparent px-5 py-3 text-base text-dark outline-hidden transition duration-300 ease-in-out transform hover:scale-105 focus:scale-105 border-darkmode placeholder:text-darkmode focus:border-darkmode focus-visible:shadow-md dark:focus:border-darkmode'
           />
         </div>
         <div className='mb-9'>
           <button
             type='submit'
-            className='flex w-full items-center text-18 font-medium justify-center rounded-md bg-darkmode px-5 py-3 text-white transition duration-300 ease-in-out hover:bg-transparent hover:text-darkmode border-darkmode border '>
-            Sign Up {loading && <Loader />}
+            className="flex w-full items-center text-18 font-medium justify-center rounded-md bg-darkmode px-5 py-3 text-white border border-darkmode 
+                       transition transform duration-300 ease-in-out
+                       hover:bg-transparent hover:text-darkmode
+                       hover:scale-105 hover:shadow-lg">
+            Sign Up {loading && <Loader />} 
           </button>
         </div>
       </form>
 
       <p className='text-body-secondary mb-4 text-black text-base'>
         By creating an account you are agree with our{' '}
-        <a href='/#' className='text-primary hover:underline'>
+        <button onClick={() => openModal('privacy')} className='text-primary hover:underline'>
           Privacy
-        </a>{' '}
+        </button>{' '}
         and{' '}
-        <a href='/#' className='text-primary hover:underline'>
+        <button onClick={() => openModal('policy')} className='text-primary hover:underline'>
           Policy
-        </a>
+        </button>
       </p>
 
       <p className='text-body-secondary text-black text-base'>
@@ -105,6 +135,20 @@ const SignUp = () => {
           Sign In
         </Link>
       </p>
+
+      {modalOpen && (
+        <div className="fixed inset-0 flex items-center justify-center bg-black/50 z-50">
+          <div className="bg-white p-6 rounded-lg w-[90%] max-w-md max-h-[80vh] overflow-y-auto shadow-lg">
+            <h2 className="text-xl font-bold mb-4">
+              {modalContent.startsWith('Privacy') ? 'Privacy Policy' : 'Terms & Policy'}
+            </h2>
+            <pre className="whitespace-pre-wrap text-gray-800 mb-4">{modalContent}</pre>
+            <button onClick={closeModal} className="text-white bg-darkmode px-4 py-2 rounded hover:opacity-90 transition">
+              Close
+            </button>
+          </div>
+        </div>
+      )}
     </>
   )
 }

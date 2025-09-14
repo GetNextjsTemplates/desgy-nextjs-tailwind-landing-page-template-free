@@ -1,0 +1,18 @@
+Your privacy is important to us. This document explains how we collect, use, and protect your personal information.
+
+1. Information we collect:
+   - Name, email address, and password.
+   - Data collected automatically through usage of our service.
+
+2. How we use your information:
+   - To provide and improve our services.
+   - To communicate with you about updates and offers.
+
+3. Data protection:
+   - We implement reasonable security measures to protect your information.
+   - We do not share your personal data with third parties without your consent.
+
+4. Cookies:
+   - Our website may use cookies to improve user experience.
+
+For any questions regarding your data, please contact us at desgysupport@example.com.

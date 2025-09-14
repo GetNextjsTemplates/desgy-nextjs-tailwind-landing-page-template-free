@@ -66,7 +66,7 @@ const Signin = () => {
             onChange={(e) =>
               setLoginData({ ...loginData, email: e.target.value })
             }
-            className='w-full rounded-md border border-dark_border/60 border-solid bg-transparent px-5 py-3 border-darkmode text-base text-dark outline-hidden transition placeholder:text-darkmode focus:border-darkmode focus-visible:shadow-none text-darkmode dark:focus:border-darkmode'
+            className='w-full rounded-md border border-dark_border/60 border-solid bg-transparent px-5 py-3 border-darkmode text-base text-dark outline-hidden transition duration-300 ease-in-out transform hover:scale-105 focus:scale-105 focus-visible:shadow-md placeholder:text-darkmode focus:border-darkmode dark:focus:border-darkmode text-darkmode'
           />
         </div>
         <div className='mb-[22px]'>
@@ -76,14 +76,16 @@ const Signin = () => {
             onChange={(e) =>
               setLoginData({ ...loginData, password: e.target.value })
             }
-            className='w-full rounded-md border border-dark_border/60 border-solid bg-transparent px-5 py-3 border-darkmode text-base text-dark outline-hidden transition placeholder:text-darkmode focus:border-darkmode focus-visible:shadow-none text-darkmode dark:focus:border-darkmode'
+            className='w-full rounded-md border border-dark_border/60 border-solid bg-transparent px-5 py-3 border-darkmode text-base text-dark outline-hidden transition duration-300 ease-in-out transform hover:scale-105 focus:scale-105 focus-visible:shadow-md placeholder:text-darkmode focus:border-darkmode dark:focus:border-darkmode text-darkmode'
           />
         </div>
         <div className='mb-9'>
           <button
             onClick={loginUser}
             type='submit'
-            className='bg-darkmode w-full py-3 rounded-lg text-18 font-medium border text-white border-darkmode hover:text-darkmode hover:bg-transparent'>
+            className='bg-darkmode w-full py-3 rounded-lg text-18 font-medium border text-white border-darkmode 
+                       transition duration-300 ease-in-out transform hover:scale-105 hover:shadow-lg
+                       hover:text-darkmode hover:bg-transparent'>
             Sign In {loading && <Loader />}
           </button>
         </div>
